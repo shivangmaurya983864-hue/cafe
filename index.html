@@ -1479,65 +1479,625 @@
       </div>
     </section>
 
-    <!-- ====================================================================
-         CONTACT & REZERVĂRI
-         ==================================================================== -->
-    <section class="contact-section" id="contact">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="contact-card">
-            <div class="about-eyebrow">Vizitează-ne</div>
-            <h2 class="about-title" style="font-size:2rem;">ORADEA • ROMÂNIA</h2>
-            <ul class="contact-list">
-              <li>
-                <strong style="color:var(--accent-gold);">Adresă:</strong>
-                <span>Piața Unirii nr. 14, Centrul Istoric, Oradea, România</span>
-              </li>
-              <li>
-                <strong style="color:var(--accent-gold);">Program:</strong>
-                <span>Luni – Duminică: 08:00 – 23:00</span>
-              </li>
-              <li>
-                <strong style="color:var(--accent-gold);">Telefon:</strong>
-                <span>+40 740 220 915</span>
-              </li>
-              <li>
-                <strong style="color:var(--accent-gold);">Email:</strong>
-                <span>contact@twosoulscafe.ro</span>
-              </li>
-            </ul>
-          </div>
+    
+<!-- ==========================================================
+     TWO SOULS CAFÉ — LUXURY CONTACT & RESERVATIONS
+     Owner: Kimmy | Oradea, Romania
+========================================================== -->
 
-          <div class="contact-card">
-            <div class="about-eyebrow">Rezervă o Masă</div>
-            <h2 class="about-title" style="font-size:2rem;">TE AȘTEPTĂM CU DRAG</h2>
-            <form id="reservation-form" style="margin-top:18px;">
-              <div class="form-group">
-                <input type="text" class="form-input" placeholder="Numele tău" required />
-              </div>
-              <div class="form-group" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-                <input type="date" class="form-input" required />
-                <input type="time" class="form-input" value="18:30" required />
-              </div>
-              <div class="form-group">
-                <input type="number" class="form-input" min="1" max="12" value="2" placeholder="Număr persoane" required />
-              </div>
-              <button type="submit" class="btn btn-primary" style="width:100%;">TRIMITE REZERVAREA →</button>
-              <p id="form-feedback" style="margin-top:10px;font-size:0.84rem;color:var(--accent-gold);display:none;">
-                ✓ Rezervarea ta a fost înregistrată cu drag la Two Souls Café!
-              </p>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+<section class="contact-section" id="contact">
+  <div class="container">
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 <strong>TWO SOULS CAFÉ</strong> • Oradea, România — Creat cu dragoste de Shiva &amp; Kimmy ♡</p>
+    <div class="contact-heading">
+      <span class="contact-kicker">♡ A PLACE MADE WITH LOVE ♡</span>
+      <h2>Come, Stay <em>&amp; Feel at Home</em></h2>
+      <p>Every beautiful moment begins with a warm welcome.</p>
     </div>
-  </footer>
+
+    <div class="contact-grid">
+
+      <!-- CONTACT INFORMATION -->
+      <div class="contact-card luxury-contact">
+
+        <div class="card-icon">✦</div>
+        <div class="about-eyebrow">VISIT OUR LITTLE WORLD</div>
+
+        <h2 class="about-title">
+          Two Souls <em>Café</em>
+        </h2>
+
+        <div class="gold-line"></div>
+
+        <ul class="contact-list">
+
+          <li>
+            <span class="contact-symbol">⌖</span>
+            <div>
+              <strong>Our Address</strong>
+              <span>Str. Tudor Vladimirescu 57,<br>
+              410203 Oradea, Romania</span>
+            </div>
+          </li>
+
+          <li>
+            <span class="contact-symbol">◷</span>
+            <div>
+              <strong>Opening Hours</strong>
+              <span>Monday – Sunday<br>
+              08:00 – 23:00</span>
+            </div>
+          </li>
+
+          <li>
+            <span class="contact-symbol">✆</span>
+            <div>
+              <strong>Call Us</strong>
+              <a href="tel:+40770869587">+40 770 869 587</a>
+            </div>
+          </li>
+
+          <li>
+            <span class="contact-symbol">✉</span>
+            <div>
+              <strong>Write to Us</strong>
+              <a href="mailto:shivangmaurya983864@gmail.com">
+                shivangmaurya983864@gmail.com
+              </a>
+            </div>
+          </li>
+
+        </ul>
+
+        <div class="owner-signature">
+          <span>With love,</span>
+          <strong>Kimmy</strong>
+          <small>OWNER · TWO SOULS CAFÉ</small>
+        </div>
+
+      </div>
+
+      <!-- RESERVATION FORM -->
+      <div class="contact-card luxury-reservation">
+
+        <div class="card-icon">♡</div>
+        <div class="about-eyebrow">YOUR TABLE IS WAITING</div>
+
+        <h2 class="about-title">
+          Reserve a <em>Moment</em>
+        </h2>
+
+        <p class="reservation-description">
+          A lovely table, a beautiful atmosphere
+          and memories waiting to be made.
+        </p>
+
+        <form id="reservation-form">
+
+          <div class="form-group">
+            <label>Your Name</label>
+            <input
+              type="text"
+              name="name"
+              class="form-input"
+              placeholder="Enter your beautiful name"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date</label>
+              <input
+                type="date"
+                name="date"
+                class="form-input"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Time</label>
+              <input
+                type="time"
+                name="time"
+                class="form-input"
+                value="18:30"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <select name="guests" class="form-input" required>
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="7">7 Guests</option>
+              <option value="8">8 Guests</option>
+              <option value="9">9 Guests</option>
+              <option value="10">10 Guests</option>
+              <option value="11">11 Guests</option>
+              <option value="12">12 Guests</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Special Request <span>(Optional)</span></label>
+            <textarea
+              name="message"
+              class="form-input"
+              rows="3"
+              placeholder="A birthday, anniversary or something special..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="reservation-button">
+            RESERVE YOUR TABLE <span>♡</span>
+          </button>
+
+          <p id="form-feedback" class="form-feedback" hidden>
+            ♡ Thank you! Your reservation request is ready.
+          </p>
+
+        </form>
+
+        <div class="reservation-note">
+          ✧ We look forward to welcoming you ✧
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer luxury-footer">
+  <div class="container">
+
+    <div class="footer-heart">♡</div>
+
+    <h3>Two Souls <em>Café</em></h3>
+
+    <p>
+      A little place full of warmth, coffee
+      and beautiful memories.
+    </p>
+
+    <div class="footer-divider"></div>
+
+    <p class="footer-copyright">
+      © 2026 <strong>TWO SOULS CAFÉ</strong>
+      · Oradea, Romania
+    </p>
+
+    <div class="footer-owner">
+      Created with love by <span>Kimmy</span> ♡
+    </div>
+
+  </div>
+</footer>
+
+<style>
+/* ===== LUXURY CONTACT DESIGN ===== */
+
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 20px;
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(191,151,91,.13), transparent 45%),
+    radial-gradient(ellipse at 90% 90%, rgba(191,151,91,.10), transparent 40%),
+    linear-gradient(135deg,#17130f,#211a15 50%,#15110e);
+  color: #f8eddb;
+}
+
+.contact-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.contact-kicker {
+  color: #c9a66b;
+  letter-spacing: 5px;
+  font-size: 11px;
+}
+
+.contact-heading h2 {
+  font-family: Georgia,serif;
+  font-size: clamp(35px,5vw,58px);
+  font-weight: 400;
+  margin: 20px 0 12px;
+}
+
+.contact-heading h2 em,
+.about-title em,
+.luxury-footer h3 em {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  color: #d9b77c;
+  font-weight: 400;
+}
+
+.contact-heading p {
+  color: #b9a995;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.contact-card {
+  position: relative;
+  padding: 42px;
+  border: 1px solid rgba(218,183,124,.28);
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.015));
+  box-shadow: 0 25px 70px rgba(0,0,0,.32);
+  backdrop-filter: blur(16px);
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(218,183,124,.09);
+  pointer-events: none;
+  border-radius: 5px;
+}
+
+.card-icon {
+  font-size: 27px;
+  color: #d9b77c;
+  margin-bottom: 20px;
+}
+
+.about-eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #c9a66b;
+  margin-bottom: 14px;
+}
+
+.about-title {
+  font-family: Georgia,serif;
+  font-weight: 400;
+  font-size: 37px;
+  color: #fff5e7;
+  margin: 0;
+}
+
+.gold-line {
+  height: 1px;
+  width: 65px;
+  background: linear-gradient(90deg,#d8b579,transparent);
+  margin: 25px 0 28px;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-list li {
+  display: flex;
+  gap: 17px;
+  align-items: flex-start;
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.contact-symbol {
+  color: #d9b77c;
+  font-size: 24px;
+  min-width: 27px;
+}
+
+.contact-list li div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.contact-list strong,
+.form-group label {
+  color: #d9b77c;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.contact-list li span:not(.contact-symbol),
+.contact-list a {
+  color: #e0d4c4;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.contact-list a:hover {
+  color: #e9c88f;
+}
+
+.owner-signature {
+  display: flex;
+  flex-direction: column;
+  margin-top: 35px;
+}
+
+.owner-signature > span {
+  color: #a99b8a;
+  font-family: Georgia,serif;
+  font-style: italic;
+  font-size: 14px;
+}
+
+.owner-signature strong {
+  color: #e5c48b;
+  font-family: "Brush Script MT","Segoe Script",cursive;
+  font-size: 43px;
+  font-weight: 400;
+  margin: 2px 0;
+}
+
+.owner-signature small {
+  color: #a99b8a;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* ===== RESERVATION ===== */
+
+.reservation-description {
+  color: #b9a995;
+  font-family: Georgia,serif;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 17px 0 27px;
+}
+
+.form-group {
+  margin-bottom: 19px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 9px;
+}
+
+.form-group label span {
+  color: #8d8174;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.form-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 15px;
+  background: rgba(0,0,0,.22);
+  border: 1px solid rgba(218,183,124,.24);
+  border-radius: 4px;
+  color: #f8eddb;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: .3s ease;
+}
+
+.form-input:focus {
+  border-color: #d9b77c;
+  box-shadow: 0 0 0 3px rgba(217,183,124,.09);
+}
+
+.form-input::placeholder {
+  color: #8c8072;
+}
+
+.form-input option {
+  background: #211a15;
+  color: white;
+}
+
+.form-input::-webkit-calendar-picker-indicator {
+  filter: invert(.8);
+  cursor: pointer;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+textarea.form-input {
+  resize: vertical;
+}
+
+.reservation-button {
+  width: 100%;
+  padding: 17px;
+  background: linear-gradient(120deg,#b58b50,#e4c68e,#b58b50);
+  border: none;
+  color: #24180d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .35s ease;
+}
+
+.reservation-button span {
+  font-size: 17px;
+  margin-left: 8px;
+}
+
+.reservation-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(217,183,124,.22);
+}
+
+.form-feedback {
+  color: #e5c48b;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.reservation-note {
+  text-align: center;
+  margin-top: 22px;
+  color: #a99b8a;
+  font-family: Georgia,serif;
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* ===== FOOTER ===== */
+
+.luxury-footer {
+  text-align: center;
+  padding: 48px 20px 35px;
+  background: #100d0a;
+  border-top: 1px solid rgba(217,183,124,.22);
+  color: #b9a995;
+}
+
+.footer-heart {
+  color: #d9b77c;
+  font-size: 27px;
+}
+
+.luxury-footer h3 {
+  font-family: Georgia,serif;
+  font-weight: 400;
+  font-size: 29px;
+  color: #f5e9d6;
+  margin: 12px 0;
+}
+
+.luxury-footer p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.footer-divider {
+  width: 65px;
+  height: 1px;
+  background: #b58b50;
+  margin: 22px auto;
+}
+
+.footer-copyright {
+  letter-spacing: 1px;
+}
+
+.footer-owner {
+  margin-top: 12px;
+  font-family: Georgia,serif;
+  font-style: italic;
+  font-size: 13px;
+}
+
+.footer-owner span {
+  font-family: "Brush Script MT","Segoe Script",cursive;
+  color: #e2bd80;
+  font-size: 24px;
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:760px) {
+  .contact-section {
+    padding: 65px 16px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contact-card {
+    padding: 30px 23px;
+  }
+
+  .about-title {
+    font-size: 31px;
+  }
+
+  .contact-heading {
+    margin-bottom: 35px;
+  }
+}
+
+@media(max-width:380px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+</style>
+
+<script>
+/* Reservation date: prevent past dates */
+const reservationDate = document.querySelector(
+  '#reservation-form input[name="date"]'
+);
+
+if (reservationDate) {
+  const today = new Date();
+  const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().split('T')[0];
+
+  reservationDate.min = localToday;
+}
+
+/* Reservation form feedback */
+document.getElementById('reservation-form')
+  ?.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    if (!this.reportValidity()) return;
+
+    const formData = new FormData(this);
+    const details = Object.fromEntries(formData.entries());
+
+    const subject = encodeURIComponent(
+      'New Table Reservation - Two Souls Café'
+    );
+
+    const body = encodeURIComponent(
+      'NEW RESERVATION REQUEST\n\n' +
+      'Name: ' + details.name + '\n' +
+      'Date: ' + details.date + '\n' +
+      'Time: ' + details.time + '\n' +
+      'Guests: ' + details.guests + '\n' +
+      'Special Request: ' + (details.message || 'None') + '\n\n' +
+      'Two Souls Café - Oradea'
+    );
+
+    document.getElementById('form-feedback').hidden = false;
+
+    window.location.href =
+      'mailto:shivangmaurya983864@gmail.com?subject=' +
+      subject + '&body=' + body;
+  });
+</script>
+
 
   <!-- ======================================================================
        JAVASCRIPT — LIGHT/DARK MODE TOGGLE, RO/EN TRANSLATION, MENU FILTER & SNOW
