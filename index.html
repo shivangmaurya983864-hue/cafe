@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TWO SOULS CAFÉ — Oradea • România | Magia Crăciunului</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. EXACT DESIGN TOKENS — LIGHT MODE & DARK MODE (1:1 WITH REFERENCE)
+       ========================================================================== */
+    :root {
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Light Mode (Left Screenshot) */
+      --bg-page: #F9F5EE;
+      --bg-page-alt: #F3ECE0;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #FBF8F3;
+      --bg-nav: rgba(249, 245, 238, 0.92);
+      --border-color: rgba(122, 28, 36, 0.14);
+      --border-strong: rgba(122, 28, 36, 0.28);
+
+      --text-primary: #261611;
+      --text-heading: #6E1A22;
+      --text-secondary: #5C4940;
+      --text-muted: #846E63;
+
+      --accent-burgundy: #721922;
+      --accent-burgundy-hover: #581118;
+      --accent-gold: #B8862D;
+      --accent-gold-soft: #D4AF37;
+      --accent-pine: #24472D;
+
+      --btn-primary-bg: #721922;
+      --btn-primary-text: #FFFDF9;
+      --btn-secondary-bg: rgba(255, 255, 255, 0.85);
+      --btn-secondary-border: rgba(38, 22, 17, 0.25);
+      --btn-secondary-text: #261611;
+
+      --price-pill-bg: #721922;
+      --price-pill-text: #FFFDF9;
+      --price-pill-border: transparent;
+
+      --card-shadow: 0 10px 28px rgba(42, 20, 14, 0.08);
+      --hero-fade: linear-gradient(90deg, #F9F5EE 0%, #F9F5EE 36%, rgba(249, 245, 238, 0.82) 50%, rgba(249, 245, 238, 0.15) 68%, rgba(249, 245, 238, 0) 100%);
+      --hero-bottom-fade: linear-gradient(180deg, rgba(249, 245, 238, 0) 72%, #F9F5EE 100%);
+      --snowflake-color: rgba(176, 138, 86, 0.26);
+      --toggle-track: #E5DAC9;
+      --toggle-thumb: #B8862D;
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode (Right Screenshot) */
+      --bg-page: #0F1319;
+      --bg-page-alt: #141922;
+      --bg-surface: #171D26;
+      --bg-surface-soft: #1C232E;
+      --bg-nav: rgba(15, 19, 25, 0.90);
+      --border-color: rgba(212, 175, 55, 0.18);
+      --border-strong: rgba(212, 175, 55, 0.38);
+
+      --text-primary: #F5EFE6;
+      --text-heading: #F7F1E5;
+      --text-secondary: #C8BFB0;
+      --text-muted: #938A7B;
+
+      --accent-burgundy: #7D1D27;
+      --accent-burgundy-hover: #96232F;
+      --accent-gold: #D8B458;
+      --accent-gold-soft: #E5C773;
+      --accent-pine: #2F5B3A;
+
+      --btn-primary-bg: #7D1D27;
+      --btn-primary-text: #FFFDF9;
+      --btn-secondary-bg: rgba(23, 29, 38, 0.78);
+      --btn-secondary-border: rgba(216, 180, 88, 0.42);
+      --btn-secondary-text: #F5EFE6;
+
+      --price-pill-bg: rgba(216, 180, 88, 0.08);
+      --price-pill-text: #E8C972;
+      --price-pill-border: rgba(216, 180, 88, 0.55);
+
+      --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+      --hero-fade: linear-gradient(90deg, #0F1319 0%, #0F1319 36%, rgba(15, 19, 25, 0.84) 50%, rgba(15, 19, 25, 0.18) 68%, rgba(15, 19, 25, 0) 100%);
+      --hero-bottom-fade: linear-gradient(180deg, rgba(15, 19, 25, 0) 72%, #0F1319 100%);
+      --snowflake-color: rgba(216, 180, 88, 0.18);
+      --toggle-track: #262E3B;
+      --toggle-thumb: #D8B458;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      position: relative;
+    }
+
+    /* Ambient Falling Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* Decorative SVG Snowflakes matching the reference margins */
+    .bg-flake {
+      position: absolute;
+      pointer-events: none;
+      color: var(--snowflake-color);
+      z-index: 1;
+      transition: color 0.35s ease;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       2. TOP CHRISTMAS GARLAND + HEADER NAVIGATION (EXACT MATCH)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-nav);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    /* Festive Pine Garland & Hanging Ornaments at Top Edge */
+    .christmas-garland-bar {
+      width: 100%;
+      height: 22px;
+      overflow: hidden;
+      position: relative;
+      pointer-events: none;
+      margin-bottom: -4px;
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 28px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Brand Logo: TS Crested Emblem + TWO SOULS CAFÉ / ORADEA • ROMÂNIA */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      flex-shrink: 0;
+    }
+
+    .brand-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-gold);
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: radial-gradient(circle at 30% 30%, rgba(216,180,88,0.16), transparent 70%);
+      box-shadow: inset 0 0 0 3px var(--bg-page), inset 0 0 0 4px rgba(184, 134, 45, 0.35);
+      transition: box-shadow 0.35s ease;
+    }
+
+    .brand-emblem span {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--accent-gold);
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Center Nav Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 2px;
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent-gold);
+    }
+
+    /* Active Santa Hat Icon over Crăciun */
+    .santa-hat-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 2px;
+    }
+
+    /* Dropdown for Meniu ▾ */
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: -12px;
+      min-width: 210px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: var(--card-shadow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all 0.22s ease;
+      z-index: 120;
+    }
+
+    .nav-item:hover .dropdown-menu,
+    .nav-item.open .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .dropdown-menu a:hover {
+      background: rgba(184, 134, 45, 0.12);
+      color: var(--accent-gold);
+    }
+
+    /* Right Controls: RO | EN + Theme Pill Switch */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 2px 3px;
+      transition: color 0.2s ease;
+    }
+
+    .lang-btn.active {
+      color: var(--text-primary);
+    }
+
+    /* Sun / Moon Pill Toggle matching exact top-right switch */
+    .theme-toggle {
+      width: 54px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--toggle-track);
+      border: 1px solid var(--border-strong);
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 3px;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .theme-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--toggle-thumb);
+      color: #16120D;
+      display: grid;
+      place-items: center;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    [data-theme="dark"] .theme-thumb {
+      transform: translateX(26px);
+      background: #141922;
+      color: #E8C972;
+      border: 1.5px solid #E8C972;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION — SPLIT COMPOSITION WITH SEAMLESS PHOTO BLEND
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 44px 0 56px;
+    }
+
+    .hero-bg-photo {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 68%;
+      height: 100%;
+      background-image: url('assets/hero-cafe.png');
+      background-size: cover;
+      background-position: center right;
+      z-index: 0;
+    }
+
+    .hero-bg-photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--hero-fade);
+      transition: background 0.35s ease;
+    }
+
+    .hero-bg-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--hero-bottom-fade);
+      transition: background 0.35s ease;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 32px;
+      width: 100%;
+    }
+
+    .hero-content {
+      max-width: 530px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(2.5rem, 4.3vw, 3.65rem);
+      line-height: 1.07;
+      letter-spacing: 0.01em;
+      color: var(--text-heading);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 455px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      box-shadow: 0 8px 20px rgba(114, 25, 34, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-burgundy-hover);
+    }
+
+    .btn-secondary {
+      background: var(--btn-secondary-bg);
+      color: var(--btn-secondary-text);
+      border-color: var(--btn-secondary-border);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       4. 4-COLUMN CATEGORY FEATURE STRIP
+       ========================================================================== */
+    .features-strip {
+      padding: 20px 0 34px;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      background: linear-gradient(180deg, transparent, rgba(184, 134, 45, 0.03), transparent);
+      position: relative;
+      z-index: 3;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .feature-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      transition: transform 0.22s ease;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .feature-icon {
+      width: 34px;
+      height: 34px;
+      color: var(--accent-gold);
+      display: grid;
+      place-items: center;
+    }
+
+    .feature-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .feature-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. SPECIALITĂȚI DE CRĂCIUN — 4 SIGNATURE CARDS GRID
+       ========================================================================== */
+    .specials-section {
+      padding: 56px 0 64px;
+      position: relative;
+    }
+
+    .section-heading-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .section-heading-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(2rem, 3.2vw, 2.65rem);
+      color: var(--text-heading);
+      letter-spacing: 0.01em;
+    }
+
+    .holly-ornament {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .specials-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .special-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.35s ease;
+    }
+
+    .special-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-gold);
+    }
+
+    .special-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .special-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .special-card:hover .special-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .special-body {
+      padding: 18px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-grow: 1;
+    }
+
+    .special-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.24rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .special-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .price-pill {
+      margin-top: auto;
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: var(--price-pill-bg);
+      color: var(--price-pill-text);
+      border: 1px solid var(--price-pill-border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: all 0.25s ease;
+    }
+
+    .special-card:hover .price-pill {
+      background: var(--accent-gold);
+      color: #16110C;
+      border-color: var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       6. DESPRE NOI — DOUĂ SUFLETE, O SINGURĂ CAFENEA (SHIVA ❤️ KIMMY)
+       ========================================================================== */
+    .about-section {
+      padding: 36px 0 76px;
+      position: relative;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .about-photo-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--card-shadow);
+      position: relative;
+      aspect-ratio: 4 / 3;
+    }
+
+    .about-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-content {
+      max-width: 480px;
+    }
+
+    .about-eyebrow {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .about-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(2.1rem, 3.4vw, 2.85rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--text-heading);
+      margin-bottom: 12px;
+    }
+
+    .about-heart-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: var(--accent-gold);
+    }
+
+    .about-heart-divider::before,
+    .about-heart-divider::after {
+      content: "";
+      height: 1px;
+      width: 56px;
+      background: var(--border-strong);
+    }
+
+    .about-text {
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 26px;
+    }
+
+    /* ==========================================================================
+       7. FULL MENIU & COMBO INTERACTIVE TABS (COMPLETE FUNCTIONAL WEBSITE)
+       ========================================================================== */
+    .menu-section {
+      padding: 68px 0;
+      background: var(--bg-page-alt);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.35s ease;
+    }
+
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .menu-tab-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .menu-tab-btn:hover,
+    .menu-tab-btn.active {
+      background: var(--accent-burgundy);
+      color: #FFFDF9;
+      border-color: var(--accent-burgundy);
+    }
+
+    .menu-items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .menu-row-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .menu-row-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    .menu-row-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .menu-row-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. GALERIE & CONTACT / REZERVARE MASĂ
+       ========================================================================== */
+    .gallery-section {
+      padding: 68px 0;
+    }
+
+    .gallery-showcase {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .gallery-main-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--card-shadow);
+      position: relative;
+      min-height: 360px;
+    }
+
+    .gallery-main-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      padding: 22px;
+      background: linear-gradient(180deg, transparent, rgba(15, 19, 25, 0.88));
+      color: #FFFDF9;
+    }
+
+    .gallery-side-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .gallery-mini-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+      position: relative;
+    }
+
+    .gallery-mini-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .contact-section {
+      padding: 64px 0 76px;
+      background: var(--bg-page-alt);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-soft);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 32px 0;
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .specials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-bg-photo {
+        width: 100%;
+        opacity: 0.34;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-grid,
+      .gallery-showcase,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-surface);
+        flex-direction: column;
+        padding: 18px 28px;
+        border-bottom: 1px solid var(--border-color);
+        gap: 14px;
+      }
+      .nav-links.mobile-open {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .menu-items-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .specials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Gentle Ambient Snowfall Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Decorative Corner Snowflakes -->
+  <svg class="bg-flake" style="top:140px;left:18px;width:54px;height:54px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M9 4l3 3 3-3M9 20l3-3 3 3M4 9l3 3-3 3M20 9l-3 3 3 3"/>
+  </svg>
+  <svg class="bg-flake" style="top:540px;left:22px;width:44px;height:44px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+  </svg>
+  <svg class="bg-flake" style="top:550px;right:24px;width:48px;height:48px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M9 4l3 3 3-3M9 20l3-3 3 3"/>
+  </svg>
+
+  <!-- ======================================================================
+       HEADER WITH CHRISTMAS PINE GARLAND + ORNAMENTS + NAVIGATION
+       ====================================================================== -->
+  <header class="site-header">
+    <!-- Decorative Top Pine Garland SVG -->
+    <div class="christmas-garland-bar" aria-hidden="true">
+      <svg width="100%" height="22" preserveAspectRatio="none" viewBox="0 0 1440 22">
+        <defs>
+          <pattern id="garland-pattern" x="0" y="0" width="180" height="22" patternUnits="userSpaceOnUse">
+            <path d="M0,2 Q45,14 90,4 Q135,14 180,2" fill="none" stroke="#1E4627" stroke-width="7" stroke-linecap="round"/>
+            <path d="M0,4 Q45,16 90,6 Q135,16 180,4" fill="none" stroke="#2F663B" stroke-width="3" stroke-dasharray="4 3"/>
+            <circle cx="32" cy="11" r="4" fill="#A61C28"/>
+            <circle cx="31" cy="10" r="1.2" fill="#F6D57E"/>
+            <circle cx="90" cy="9" r="4.2" fill="#D4AF37"/>
+            <circle cx="148" cy="11" r="4" fill="#A61C28"/>
+            <circle cx="62" cy="8" r="2.2" fill="#FBE08C"/>
+            <circle cx="120" cy="8" r="2.2" fill="#FBE08C"/>
+          </pattern>
+        </defs>
+        <rect width="1440" height="22" fill="url(#garland-pattern)"/>
+      </svg>
+    </div>
+
+    <div class="nav-inner">
+      <!-- Brand Logo -->
+      <a href="#top" class="brand">
+        <div class="brand-emblem">
+          <span>TS</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">TWO SOULS CAFÉ</span>
+          <span class="brand-sub">ORADEA • ROMÂNIA</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links" id="nav-links">
+        <li class="nav-item">
+          <a href="#craciun" class="nav-link active">
+            <span class="santa-hat-badge" aria-hidden="true">
+              <svg width="16" height="15" viewBox="0 0 24 22" fill="none">
+                <path d="M4 16C4 9 10 3 18 4C16 7 16 11 19 15H4Z" fill="#B81D2A"/>
+                <circle cx="19" cy="5" r="2.5" fill="#FFFDF9"/>
+                <rect x="2" y="14.5" width="18" height="4" rx="2" fill="#FFFDF9"/>
+              </svg>
+            </span>
+            <span data-i18n="nav_christmas">Crăciun</span>
+          </a>
+        </li>
+
+        <li class="nav-item" id="menu-dropdown-item">
+          <a href="#meniu" class="nav-link" id="menu-dropdown-trigger">
+            <span data-i18n="nav_menu">Meniu</span>
+            <span style="font-size:0.7rem;">▾</span>
+          </a>
+          <div class="dropdown-menu">
+            <a href="#meniu" data-filter="coffee"><span data-i18n="cat_coffee">Cafea de Specialitate</span><span>→</span></a>
+            <a href="#meniu" data-filter="burgers"><span data-i18n="cat_burgers">Burgeri Artizanali</span><span>→</span></a>
+            <a href="#meniu" data-filter="waffles"><span data-i18n="cat_waffles">Vafe Belgiene</span><span>→</span></a>
+            <a href="#meniu" data-filter="pastry"><span data-i18n="cat_pastry">Patiserie Europeană</span><span>→</span></a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="#meniu" data-filter="combo" class="nav-link" data-i18n="nav_combo">Combo</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="#despre-noi" class="nav-link" data-i18n="nav_about">Despre Noi</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="#galerie" class="nav-link" data-i18n="nav_gallery">Galerie</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+        </li>
+      </ul>
+
+      <!-- Right Actions: RO | EN + Light/Dark Pill Toggle -->
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="ro">RO</button>
+          <span>|</span>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Comută tema Light / Dark" title="Comută Light / Dark Mode">
+          <span class="theme-thumb" id="theme-thumb">
+            <!-- Sun SVG for Light Mode -->
+            <svg id="icon-sun" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <!-- Moon SVG for Dark Mode -->
+            <svg id="icon-moon" style="display:none;" width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Meniu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       HERO SECTION — MAGIA CRĂCIUNULUI, SERVITĂ CU DRAGOSTE
+       ====================================================================== -->
+  <main id="top">
+    <section class="hero-section">
+      <div class="hero-bg-photo" role="img" aria-label="Two Souls Café Oradea Winter Terrace"></div>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="location-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+              </svg>
+              <span>ORADEA • ROMÂNIA</span>
+            </div>
+
+            <h1 class="hero-title" data-i18n="hero_title">
+              MAGIA<br />
+              CRĂCIUNULUI,<br />
+              SERVITĂ CU DRAGOSTE
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              Cafea de specialitate, preparate artizanale și deserturi europene, într-o atmosferă caldă de sărbătoare, creată de Shiva &amp; Kimmy.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#meniu" class="btn btn-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/>
+                </svg>
+                <span data-i18n="btn_discover">DESCOPERĂ MENIUL →</span>
+              </a>
+
+              <a href="#craciun" class="btn btn-secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/>
+                </svg>
+                <span data-i18n="btn_specials">VEZI SPECIALITĂȚILE</span>
+              </a>
+            </div>
+          </div>
+          <div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4-COLUMN CATEGORY HIGHLIGHTS STRIP
+         ==================================================================== -->
+    <section class="features-strip" aria-label="Categorii Principale">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                <path d="M6 2v3M10 2v3M14 2v3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="feature-title" data-i18n="cat_coffee">Cafea de Specialitate</div>
+            <div class="feature-sub" data-i18n="cat_coffee_sub">Origine selectată</div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 11h16a1 1 0 0 0 1-1c0-3.5-4-6-9-6s-9 2.5-9 6a1 1 0 0 0 1 1z"/>
+                <path d="M3 15h18M4 18h16a1 1 0 0 1-1 2H5a1 1 0 0 1-1-2z"/>
+              </svg>
+            </div>
+            <div class="feature-title" data-i18n="cat_burgers">Burgeri Artizanali</div>
+            <div class="feature-sub" data-i18n="cat_burgers_sub">Rețete proprii</div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="5" width="18" height="14" rx="3"/>
+                <path d="M3 10h18M3 14h18M9 5v14M15 5v14"/>
+              </svg>
+            </div>
+            <div class="feature-title" data-i18n="cat_waffles">Vafe Belgiene</div>
+            <div class="feature-sub" data-i18n="cat_waffles_sub">Autentice</div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 4c-4.5 0-8 2.5-8 6 0 2 1.2 3.8 3 4.8V19h10v-4.2c1.8-1 3-2.8 3-4.8 0-3.5-3.5-6-8-6z"/>
+                <circle cx="12" cy="3" r="1.2" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="feature-title" data-i18n="cat_pastry">Patiserie Europeană</div>
+            <div class="feature-sub" data-i18n="cat_pastry_sub">Proaspătă zilnic</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPECIALITĂȚI DE CRĂCIUN — 4 SIGNATURE CARDS
+         ==================================================================== -->
+    <section class="specials-section" id="craciun">
+      <div class="container">
+        <div class="section-heading-wrap">
+          <!-- Left Holly Leaf & Berries -->
+          <span class="holly-ornament" aria-hidden="true">
+            <svg width="34" height="24" viewBox="0 0 36 24" fill="none">
+              <path d="M18 14C12 10 6 11 2 15C7 17 11 19 18 14Z" fill="#2A5B36"/>
+              <path d="M22 10C18 4 12 3 7 5C10 9 14 12 22 10Z" fill="#3B7849"/>
+              <circle cx="21" cy="14" r="2.6" fill="#B81D2A"/>
+              <circle cx="25" cy="11" r="2.4" fill="#D12635"/>
+              <circle cx="25" cy="16" r="2.2" fill="#9E1722"/>
+            </svg>
+          </span>
+
+          <h2 class="section-heading-italic" data-i18n="specials_title">Specialități de Crăciun</h2>
+
+          <!-- Right Holly Leaf & Berries -->
+          <span class="holly-ornament" aria-hidden="true">
+            <svg width="34" height="24" viewBox="0 0 36 24" fill="none" style="transform:scaleX(-1);">
+              <path d="M18 14C12 10 6 11 2 15C7 17 11 19 18 14Z" fill="#2A5B36"/>
+              <path d="M22 10C18 4 12 3 7 5C10 9 14 12 22 10Z" fill="#3B7849"/>
+              <circle cx="21" cy="14" r="2.6" fill="#B81D2A"/>
+              <circle cx="25" cy="11" r="2.4" fill="#D12635"/>
+              <circle cx="25" cy="16" r="2.2" fill="#9E1722"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="specials-grid">
+          <!-- Card 1: Christmas Cappuccino -->
+          <article class="special-card">
+            <div class="special-img-wrap">
+              <img src="assets/special-cappuccino.png" alt="Christmas Cappuccino cu fulg de nea și emblemă TS" />
+            </div>
+            <div class="special-body">
+              <h3 class="special-name">Christmas Cappuccino</h3>
+              <p class="special-desc" data-i18n="item1_desc">Aromă festivă de iarnă</p>
+              <span class="price-pill">16,00 Lei</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Gingerbread Latte -->
+          <article class="special-card">
+            <div class="special-img-wrap">
+              <img src="assets/special-gingerbread.png" alt="Gingerbread Latte cu omuleț de turtă dulce" />
+            </div>
+            <div class="special-body">
+              <h3 class="special-name">Gingerbread Latte</h3>
+              <p class="special-desc" data-i18n="item2_desc">Scorțișoară, ghimbir și vanilie</p>
+              <span class="price-pill">18,00 Lei</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Cinnamon Hot Chocolate -->
+          <article class="special-card">
+            <div class="special-img-wrap">
+              <img src="assets/special-hotchocolate.png" alt="Cinnamon Hot Chocolate cu bezele și scorțișoară" />
+            </div>
+            <div class="special-body">
+              <h3 class="special-name">Cinnamon Hot Chocolate</h3>
+              <p class="special-desc" data-i18n="item3_desc">Ciocolată caldă cu scorțișoară</p>
+              <span class="price-pill">20,00 Lei</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Vafe Belgiene -->
+          <article class="special-card">
+            <div class="special-img-wrap">
+              <img src="assets/special-waffles.png" alt="Vafe Belgiene cu fructe de pădure și ciocolată" />
+            </div>
+            <div class="special-body">
+              <h3 class="special-name" data-i18n="item4_name">Vafe Belgiene</h3>
+              <p class="special-desc" data-i18n="item4_desc">Cu fructe de pădure și ciocolată</p>
+              <span class="price-pill">24,00 Lei</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DESPRE NOI — DOUĂ SUFLETE, O SINGURĂ CAFENEA (SHIVA ❤️ KIMMY)
+         ==================================================================== -->
+    <section class="about-section" id="despre-noi">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-photo-card">
+            <img src="assets/about-couple.png" alt="Shiva și Kimmy privind piața de Crăciun din Oradea" />
+          </div>
+
+          <div class="about-content">
+            <div class="about-eyebrow" data-i18n="about_eyebrow">Despre Noi</div>
+            <h2 class="about-title" data-i18n="about_title">
+              DOUĂ SUFLETE,<br />
+              O SINGURĂ CAFENEA
+            </h2>
+
+            <div class="about-heart-divider" aria-hidden="true">
+              <span>♡</span>
+            </div>
+
+            <p class="about-text" data-i18n="about_text">
+              Two Souls Café este visul nostru comun, fondat de Shiva &amp; Kimmy, în inima orașului Oradea. Un loc unde cafeaua bună, mâncarea delicioasă și atmosfera caldă aduc oamenii mai aproape.
+            </p>
+
+            <a href="#galerie" class="btn btn-primary">
+              <span data-i18n="about_cta">AFLĂ POVESTEA NOASTRĂ →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MENIU COMPLET & COMBO DE CRĂCIUN (INTERACTIVE FILTER)
+         ==================================================================== -->
+    <section class="menu-section" id="meniu">
+      <div class="container">
+        <div class="section-heading-wrap">
+          <h2 class="section-heading-italic" data-i18n="full_menu_title">Meniul Nostru Artizanal</h2>
+        </div>
+
+        <div class="menu-tabs" role="tablist">
+          <button type="button" class="menu-tab-btn active" data-tab="all" data-i18n="tab_all">Toate Preparatele</button>
+          <button type="button" class="menu-tab-btn" data-tab="coffee" data-i18n="cat_coffee">Cafea de Specialitate</button>
+          <button type="button" class="menu-tab-btn" data-tab="burgers" data-i18n="cat_burgers">Burgeri Artizanali</button>
+          <button type="button" class="menu-tab-btn" data-tab="waffles" data-i18n="cat_waffles">Vafe Belgiene</button>
+          <button type="button" class="menu-tab-btn" data-tab="pastry" data-i18n="cat_pastry">Patiserie Europeană</button>
+          <button type="button" class="menu-tab-btn" data-tab="combo" data-i18n="nav_combo">Combo Festiv</button>
+        </div>
+
+        <div class="menu-items-grid" id="menu-items-grid">
+          <div class="menu-row-card" data-category="coffee">
+            <div>
+              <div class="menu-row-title">Christmas Cappuccino</div>
+              <div class="menu-row-desc">Espresso 100% Arabica, cremă catifelată de lapte și pudră de scorțișoară</div>
+            </div>
+            <span class="price-pill">16,00 Lei</span>
+          </div>
+
+          <div class="menu-row-card" data-category="coffee">
+            <div>
+              <div class="menu-row-title">Gingerbread Latte</div>
+              <div class="menu-row-desc">Sirop artizanal de turtă dulce, frișcă naturală, caramel și biscuite festiv</div>
+            </div>
+            <span class="price-pill">18,00 Lei</span>
+          </div>
+
+          <div class="menu-row-card" data-category="coffee">
+            <div>
+              <div class="menu-row-title">Cinnamon Hot Chocolate</div>
+              <div class="menu-row-desc">Ciocolată belgiană caldă, bezele rumenite și batoane de scorțișoară</div>
+            </div>
+            <span class="price-pill">20,00 Lei</span>
+          </div>
+
+          <div class="menu-row-card" data-category="burgers">
+            <div>
+              <div class="menu-row-title">Two Souls Truffle Burger</div>
+              <div class="menu-row-desc">Carne de vită maturată, cheddar maturat, maioneză cu trufe și chiflă brioche</div>
+            </div>
+            <span class="price-pill">42,00 Lei</span>
+          </div>
+
+          <div class="menu-row-card" data-category="burgers">
+            <div>
+              <div class="menu-row-title">Oradea Winter Crispy Burger</div>
+              <div class="menu-row-desc">Piept de pui crocant, dulceață de merișoare, brie topit și cartofi aurii</div>
+            </div>
+            <span class="price-pill">38,00 Lei</span>
+          </div>
+
+          <div class="menu-row-card" data-category="waffles">
+            <div>
+              <div class="menu-row-title">Vafe Belgiene cu Fructe de Pădure</div>
+              <div class="menu-row-desc">Vafe calde crocante, sos cald de ciocolată neagră, zmeură și afine</div>
+            </div>
+            <span class="price-pill">24,00 Lei</span>
+          </div>
+
+          <div class="menu-row-card" data-category="pastry">
+            <div>
+              <div class="menu-row-title">Croissant Artizanal cu Fistic &amp; Vanilie</div>
+              <div class="menu-row-desc">Copt proaspăt în fiecare dimineață cu unt franțuzesc și cremă fină</div>
+            </div>
+            <span class="price-pill">19,00 Lei</span>
+          </div>
+
+          <div class="menu-row-card" data-category="combo">
+            <div>
+              <div class="menu-row-title">Combo „Two Souls” pentru Doi</div>
+              <div class="menu-row-desc">2x Băuturi Speciale de Crăciun + 1x Porție Dublă de Vafe Belgiene</div>
+            </div>
+            <span class="price-pill">52,00 Lei</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         GALERIE ATMOSFERĂ DE CRĂCIUN
+         ==================================================================== -->
+    <section class="gallery-section" id="galerie">
+      <div class="container">
+        <div class="section-heading-wrap">
+          <h2 class="section-heading-italic" data-i18n="gallery_title">Atmosfera Two Souls Café</h2>
+        </div>
+
+        <div class="gallery-showcase">
+          <div class="gallery-main-card">
+            <img src="assets/gallery-interior.png" alt="Interiorul cald Two Souls Café cu brad de Crăciun și ferestre arcuite spre Oradea" />
+            <div class="gallery-caption">
+              <strong style="font-family:var(--font-serif);font-size:1.3rem;">Salonul de Iarnă • Oradea</strong>
+              <p style="font-size:0.84rem;opacity:0.88;">Lumină caldă de lumânări, brad împodobit și priveliște spre centrul istoric acoperit de zăpadă.</p>
+            </div>
+          </div>
+
+          <div class="gallery-side-stack">
+            <div class="gallery-mini-card">
+              <img src="assets/hero-cafe.png" alt="Terasa de iarnă Two Souls Café Oradea" />
+            </div>
+            <div class="gallery-mini-card">
+              <img src="assets/about-couple.png" alt="Shiva și Kimmy în Oradea" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT & REZERVĂRI
+         ==================================================================== -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="about-eyebrow">Vizitează-ne</div>
+            <h2 class="about-title" style="font-size:2rem;">ORADEA • ROMÂNIA</h2>
+            <ul class="contact-list">
+              <li>
+                <strong style="color:var(--accent-gold);">Adresă:</strong>
+                <span>Piața Unirii nr. 14, Centrul Istoric, Oradea, România</span>
+              </li>
+              <li>
+                <strong style="color:var(--accent-gold);">Program:</strong>
+                <span>Luni – Duminică: 08:00 – 23:00</span>
+              </li>
+              <li>
+                <strong style="color:var(--accent-gold);">Telefon:</strong>
+                <span>+40 740 220 915</span>
+              </li>
+              <li>
+                <strong style="color:var(--accent-gold);">Email:</strong>
+                <span>contact@twosoulscafe.ro</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-card">
+            <div class="about-eyebrow">Rezervă o Masă</div>
+            <h2 class="about-title" style="font-size:2rem;">TE AȘTEPTĂM CU DRAG</h2>
+            <form id="reservation-form" style="margin-top:18px;">
+              <div class="form-group">
+                <input type="text" class="form-input" placeholder="Numele tău" required />
+              </div>
+              <div class="form-group" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <input type="date" class="form-input" required />
+                <input type="time" class="form-input" value="18:30" required />
+              </div>
+              <div class="form-group">
+                <input type="number" class="form-input" min="1" max="12" value="2" placeholder="Număr persoane" required />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">TRIMITE REZERVAREA →</button>
+              <p id="form-feedback" style="margin-top:10px;font-size:0.84rem;color:var(--accent-gold);display:none;">
+                ✓ Rezervarea ta a fost înregistrată cu drag la Two Souls Café!
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 <strong>TWO SOULS CAFÉ</strong> • Oradea, România — Creat cu dragoste de Shiva &amp; Kimmy ♡</p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       JAVASCRIPT — LIGHT/DARK MODE TOGGLE, RO/EN TRANSLATION, MENU FILTER & SNOW
+       ====================================================================== -->
+  <script>
+    // 1. Light & Dark Theme Switcher (Exact visual match to left & right screenshots)
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('tsc_theme', theme);
+      if (theme === 'dark') {
+        iconSun.style.display = 'none';
+        iconMoon.style.display = 'block';
+      } else {
+        iconSun.style.display = 'block';
+        iconMoon.style.display = 'none';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('tsc_theme') || 'light';
+    applyTheme(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+    });
+
+    // 2. Bilingual RO | EN Switcher
+    const translations = {
+      ro: {
+        nav_christmas: 'Crăciun',
+        nav_menu: 'Meniu',
+        nav_combo: 'Combo',
+        nav_about: 'Despre Noi',
+        nav_gallery: 'Galerie',
+        nav_contact: 'Contact',
+        hero_title: 'MAGIA<br />CRĂCIUNULUI,<br />SERVITĂ CU DRAGOSTE',
+        hero_subtitle: 'Cafea de specialitate, preparate artizanale și deserturi europene, într-o atmosferă caldă de sărbătoare, creată de Shiva & Kimmy.',
+        btn_discover: 'DESCOPERĂ MENIUL →',
+        btn_specials: 'VEZI SPECIALITĂȚILE',
+        cat_coffee: 'Cafea de Specialitate',
+        cat_coffee_sub: 'Origine selectată',
+        cat_burgers: 'Burgeri Artizanali',
+        cat_burgers_sub: 'Rețete proprii',
+        cat_waffles: 'Vafe Belgiene',
+        cat_waffles_sub: 'Autentice',
+        cat_pastry: 'Patiserie Europeană',
+        cat_pastry_sub: 'Proaspătă zilnic',
+        specials_title: 'Specialități de Crăciun',
+        item1_desc: 'Aromă festivă de iarnă',
+        item2_desc: 'Scorțișoară, ghimbir și vanilie',
+        item3_desc: 'Ciocolată caldă cu scorțișoară',
+        item4_name: 'Vafe Belgiene',
+        item4_desc: 'Cu fructe de pădure și ciocolată',
+        about_eyebrow: 'Despre Noi',
+        about_title: 'DOUĂ SUFLETE,<br />O SINGURĂ CAFENEA',
+        about_text: 'Two Souls Café este visul nostru comun, fondat de Shiva & Kimmy, în inima orașului Oradea. Un loc unde cafeaua bună, mâncarea delicioasă și atmosfera caldă aduc oamenii mai aproape.',
+        about_cta: 'AFLĂ POVESTEA NOASTRĂ →',
+        full_menu_title: 'Meniul Nostru Artizanal',
+        tab_all: 'Toate Preparatele',
+        gallery_title: 'Atmosfera Two Souls Café'
+      },
+      en: {
+        nav_christmas: 'Christmas',
+        nav_menu: 'Menu',
+        nav_combo: 'Combo',
+        nav_about: 'About Us',
+        nav_gallery: 'Gallery',
+        nav_contact: 'Contact',
+        hero_title: 'THE MAGIC<br />OF CHRISTMAS,<br />SERVED WITH LOVE',
+        hero_subtitle: 'Specialty coffee, artisanal dishes, and European desserts in a warm festive atmosphere created by Shiva & Kimmy.',
+        btn_discover: 'DISCOVER MENU →',
+        btn_specials: 'VIEW SPECIALTIES',
+        cat_coffee: 'Specialty Coffee',
+        cat_coffee_sub: 'Selected origin',
+        cat_burgers: 'Artisanal Burgers',
+        cat_burgers_sub: 'House recipes',
+        cat_waffles: 'Belgian Waffles',
+        cat_waffles_sub: 'Authentic',
+        cat_pastry: 'European Pastry',
+        cat_pastry_sub: 'Fresh daily',
+        specials_title: 'Christmas Specialties',
+        item1_desc: 'Festive winter aroma',
+        item2_desc: 'Cinnamon, ginger & vanilla',
+        item3_desc: 'Hot chocolate with cinnamon',
+        item4_name: 'Belgian Waffles',
+        item4_desc: 'With forest berries & chocolate',
+        about_eyebrow: 'About Us',
+        about_title: 'TWO SOULS,<br />ONE CAFÉ',
+        about_text: 'Two Souls Café is our shared dream, founded by Shiva & Kimmy in the heart of Oradea. A cozy place where great coffee, delicious food, and festive warmth bring people closer.',
+        about_cta: 'READ OUR STORY →',
+        full_menu_title: 'Our Artisanal Menu',
+        tab_all: 'All Items',
+        gallery_title: 'Two Souls Café Atmosphere'
+      }
+    };
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (translations[lang][key]) {
+            el.innerHTML = translations[lang][key];
+          }
+        });
+      });
+    });
+
+    // 3. Menu Category Filtering
+    const tabButtons = document.querySelectorAll('.menu-tab-btn');
+    const menuCards = document.querySelectorAll('.menu-row-card');
+
+    function filterMenu(category) {
+      tabButtons.forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === category);
+      });
+      menuCards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => filterMenu(btn.getAttribute('data-tab')));
+    });
+
+    document.querySelectorAll('[data-filter]').forEach(link => {
+      link.addEventListener('click', () => {
+        filterMenu(link.getAttribute('data-filter'));
+      });
+    });
+
+    // 4. Mobile Navigation Toggle & Reservation Form
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('nav-links').classList.toggle('mobile-open');
+    });
+
+    document.getElementById('reservation-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('form-feedback').style.display = 'block';
+      e.target.reset();
+    });
+
+    // 5. Subtle Gentle Snowfall Particles
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 42; i++) {
+      flakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 0.8,
+        d: Math.random() * 0.6 + 0.25,
+        drift: Math.random() * 0.5 - 0.25
+      });
+    }
+
+    function animateSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+      ctx.fillStyle = isDark ? 'rgba(255, 250, 240, 0.32)' : 'rgba(184, 134, 45, 0.22)';
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.d;
+        f.x += f.drift;
+        if (f.y > canvas.height) {
+          f.y = -5;
+          f.x = Math.random() * canvas.width;
+        }
+      }
+      ctx.fill();
+      requestAnimationFrame(animateSnow);
+    }
+    animateSnow();
+  </script>
+</body>
+</html>
